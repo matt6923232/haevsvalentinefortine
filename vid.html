@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memories</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ffb6b6, #ff5f5f); /* same Valentine / NO theme */
+      color: #fff;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    /* Video container */
+    .video-container {
+      width: 100%;
+      max-width: 720px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .video-container:hover {
+      transform: scale(1.03);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    video {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 14px 36px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.35);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 1.5rem; }
+      .back-btn { padding: 12px 28px; font-size: 0.95rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Script -->
+  <script>
+    const hearts = ["❤️","💖","💘","💞"];
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (6 + Math.random() * 4) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 10000);
+    }, 500);
+  </script>
+
+  <h1>Memories</h1>
+
+  <div class="video-container">
+    <video controls autoplay loop muted>
+      <source src="vid.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <button class="back-btn" onclick="location.href='home.html'">← Back</button>
+
+  <footer>Made with ❤️ just for you</footer>
+
+</body>
+</html>

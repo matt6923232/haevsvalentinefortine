@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oh No! 😢</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffb6b6, #ff5f5f);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+      animation: shake 1.5s infinite;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .trick-button {
+      background: #ff2f2f;
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 600;
+      padding: 20px 55px;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      transition: transform 0.2s, background 0.2s;
+      animation: pulse 1.5s infinite;
+    }
+
+    .trick-button:hover {
+      background: #ff0000;
+      transform: scale(1.08);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(1deg); }
+      50% { transform: rotate(-1deg); }
+      75% { transform: rotate(1deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,47,47,0.7); }
+      70% { box-shadow: 0 0 0 25px rgba(255,47,47,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,47,47,0); }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2.1rem; }
+      .trick-button {
+        font-size: 1.3rem;
+        padding: 18px 45px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="emoji">😤😤</div>
+
+  <h1>HOY??? ANONG NO?!!? 😤😤😤</h1>
+  <p>
+    baliw ka…<br>
+    bawal <b>No</b> dito!! 😌
+  </p>
+
+  <button class="trick-button" onclick="location.href='index.html'">
+    YES 💖
+  </button>
+
+  <footer>
+    Don’t worry… ito lang talaga ang choice mo 😏
+  </footer>
+
+</body>
+</html>
